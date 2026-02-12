@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'signup_page.dart';
-import 'home_page.dart'; // Import the newly created home page
+import 'home_page.dart'; 
 
 class LoginPage extends StatefulWidget {
   @override
@@ -13,23 +13,22 @@ class _LoginPageState extends State<LoginPage> {
 
   final Color themeRed = Color(0xFFD32F2F);
 
-  // --- ADDED HARDCODED CREDENTIALS ---
+
   final String correctRollNo = "5400";
   final String correctPassword = "123";
 
-  // --- ADDED LOGIN FUNCTION ---
+
   void _handleLogin() {
     String inputRollNo = _rollNoController.text.trim();
     String inputPassword = _passwordController.text.trim();
 
     if (inputRollNo == correctRollNo && inputPassword == correctPassword) {
-      // SUCCESS: Go to Home Page and remove login from stack
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => HomePage()),
       );
     } else {
-      // FAILURE: Show error message
+    
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text("Invalid Roll No or Password! Use 2860 / 123"),
@@ -128,7 +127,6 @@ class _LoginPageState extends State<LoginPage> {
                                 width: double.infinity,
                                 height: 45,
                                 child: ElevatedButton(
-                                  // --- UPDATED: Calls the handle login function ---
                                   onPressed: _handleLogin,
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: themeRed,
